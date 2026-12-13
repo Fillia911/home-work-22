@@ -131,7 +131,9 @@ const uniqueHobbies = allHobbies.filter(
 );
 console.log(uniqueHobbies);
 
-const employeeSkillsSummary = employees.map(({name, skills}) => `${name}, ${skills.join(', ')}`);
+const employeeSkillsSummary = employees.map(
+  ({ name, skills }) => `${name}, ${skills.join(', ')}`
+);
 console.log(employeeSkillsSummary);
 
 const nestedSkills = employees.map(({ skills }) => skills);
@@ -215,29 +217,29 @@ const employeesByDepartment = employees.reduce((acc, { department, name }) => {
 }, {});
 console.log(employeesByDepartment);
 
-const employeesCountByDepartment = employees.reduce(
-  (acc, { department }) => {
-    if (!acc[department]) {
-      acc[department] = 0;
-    }
+const employeesCountByDepartment = employees.reduce((acc, { department }) => {
+  if (!acc[department]) {
+    acc[department] = 0;
+  }
 
-    acc[department]++;
+  acc[department]++;
 
-    return acc;
-  },
-  {}
-);
+  return acc;
+}, {});
 console.log(employeesCountByDepartment);
 
 // 6
 const inactiveExperiencedNames = employees
-  .filter(({isActive, experience}) => !isActive && experience > 3)
+  .filter(({ isActive, experience }) => !isActive && experience > 3)
   .map(item => item.name)
   .sort((a, b) => a.localeCompare(b));
 console.log(inactiveExperiencedNames);
 
 const developmentDepartmentEmployees = employees
-  .filter(({department, experience}) => department === 'Development' && experience >= 5)
+  .filter(
+    ({ department, experience }) =>
+      department === 'Development' && experience >= 5
+  )
   .map(item => item.name)
   .sort((a, b) => a.localeCompare(b));
 console.log(developmentDepartmentEmployees);
